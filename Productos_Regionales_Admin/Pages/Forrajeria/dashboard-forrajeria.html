@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forrajería Admin | R & A</title>
+  <link rel="stylesheet" href="/Css/Forrajeria/dashboard-forrajeria.css" />
+</head>
+<body>
+  <main class="forrajeria-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+          <div class="sidebar-brand-copy">
+            <h2>Forrajería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/dashboard-forrajeria.html" class="nav-link active">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Forrajería</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/products-list.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Productos</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/product-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Producto</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Maker/makers-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Makers</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/batch-dashboard.html" class="nav-link">
+            <span class="nav-icon">◪</span>
+            <span>Batch / Lotes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Módulo activo</h3>
+            <p>Gestiona productos, fabricantes y próximos lotes del rubro forrajería.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <section class="content-area">
+        <!-- TOPBAR -->
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Módulo Administrativo</p>
+            <h1>Forrajería R & A</h1>
+            <p class="topbar-subtitle">
+              Administra productos, makers y prepara la estructura para lotes desde un panel claro, rápido y escalable.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backDashboardButton" type="button">
+              Volver al Dashboard
+            </button>
+            <button class="danger-outline-button" id="logoutButton" type="button">
+              Cerrar sesión
+            </button>
+          </div>
+        </header>
+
+        <!-- HERO SUMMARY -->
+        <section class="hero-grid">
+          <article class="hero-card hero-brand glass-card">
+            <div class="hero-card-glow"></div>
+            <div class="hero-card-content">
+              <div class="hero-logo-wrap">
+                <img src="/Assets/Logos/forrajeria.png" alt="Logo Forrajería R&A" />
+              </div>
+
+              <div class="hero-copy">
+                <span class="hero-badge">Panel de Control</span>
+                <h2>Centro de operaciones de Forrajería</h2>
+                <p>
+                  Desde aquí podrás registrar productos, filtrarlos por atributos, abrir detalle, editar, eliminar y administrar fabricantes.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="stats-panel glass-card">
+            <div class="stats-header">
+              <h3>Resumen del módulo</h3>
+              <p>Estructura lista para CRUD y filtros.</p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">Productos</span>
+                <strong id="productsCount">--</strong>
+                <small>Listado administrativo</small>
+              </div>
+
+              <div class="stat-box">
+                <span class="stat-label">Makers</span>
+                <strong id="makersCount">--</strong>
+                <small>Fabricantes registrados</small>
+              </div>
+
+              <div class="stat-box">
+                <span class="stat-label">Batch</span>
+                <strong>Próx.</strong>
+                <small>Módulo reservado</small>
+              </div>
+
+              <div class="stat-box">
+                <span class="stat-label">Estado</span>
+                <strong>Activo</strong>
+                <small>Panel operativo</small>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- MAIN MODULE CARDS -->
+        <section class="modules-grid">
+          <article class="module-card glass-card clickable-card" id="goProductsCard" tabindex="0">
+            <div class="module-icon-wrap purple">
+              <span>▤</span>
+            </div>
+            <div class="module-copy">
+              <span class="module-badge">Productos</span>
+              <h3>Gestionar Productos</h3>
+              <p>
+                Filtra por tipo, tamaño, etapa y rango de precio. Accede al detalle para actualizar o eliminar.
+              </p>
+            </div>
+            <div class="module-footer">
+              <span>Abrir listado</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="module-card glass-card clickable-card" id="goCreateProductCard" tabindex="0">
+            <div class="module-icon-wrap pink">
+              <span>＋</span>
+            </div>
+            <div class="module-copy">
+              <span class="module-badge">Alta</span>
+              <h3>Registrar Producto</h3>
+              <p>
+                Formulario completo con validaciones espejo del backend y acciones para confirmar o limpiar campos.
+              </p>
+            </div>
+            <div class="module-footer">
+              <span>Crear nuevo</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="module-card glass-card clickable-card" id="goMakersCard" tabindex="0">
+            <div class="module-icon-wrap blue">
+              <span>◫</span>
+            </div>
+            <div class="module-copy">
+              <span class="module-badge">Fabricantes</span>
+              <h3>CRUD Makers</h3>
+              <p>
+                Lista, registra, actualiza y elimina fabricantes asociados a productos del módulo de forrajería.
+              </p>
+            </div>
+            <div class="module-footer">
+              <span>Gestionar makers</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="module-card glass-card clickable-card reserved-card" id="goBatchCard" tabindex="0">
+            <div class="module-icon-wrap cyan">
+              <span>◪</span>
+            </div>
+            <div class="module-copy">
+              <span class="module-badge">Próximamente</span>
+              <h3>Batch / Lotes</h3>
+              <p>
+                Módulo reservado para la futura gestión de lotes, stock y trazabilidad por producto.
+              </p>
+            </div>
+            <div class="module-footer">
+              <span>Ver módulo</span>
+              <span class="module-arrow">→</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="operations-grid">
+          <article class="panel-card glass-card">
+            <div class="panel-head">
+              <h3>Flujo recomendado de trabajo</h3>
+              <p>Ruta ideal para el administrador.</p>
+            </div>
+
+            <ol class="flow-list">
+              <li>Ingresar al listado de productos</li>
+              <li>Aplicar filtros administrativos</li>
+              <li>Abrir detalle del producto</li>
+              <li>Editar con PATCH o eliminar con confirmación</li>
+              <li>Registrar productos nuevos desde el formulario separado</li>
+            </ol>
+          </article>
+
+          <article class="panel-card glass-card">
+            <div class="panel-head">
+              <h3>Validaciones principales</h3>
+              <p>Reglas críticas del formulario.</p>
+            </div>
+
+            <ul class="validation-list">
+              <li>Nombre obligatorio</li>
+              <li>Sabor obligatorio</li>
+              <li>Proteína con formato porcentaje válido</li>
+              <li>Peso con formato válido</li>
+              <li>Precio mayor a 0 y con 2 decimales</li>
+              <li>Descripción máxima de 500 caracteres</li>
+              <li>Maker obligatorio y positivo</li>
+            </ul>
+          </article>
+
+          <article class="panel-card glass-card">
+            <div class="panel-head">
+              <h3>Accesos rápidos</h3>
+              <p>Navegación directa del módulo.</p>
+            </div>
+
+            <div class="quick-actions">
+              <button class="primary-button" id="quickProductsButton" type="button">
+                Ver Productos
+              </button>
+              <button class="secondary-button" id="quickCreateButton" type="button">
+                Crear Producto
+              </button>
+              <button class="secondary-button" id="quickMakersButton" type="button">
+                Ver Makers
+              </button>
+            </div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Forrajeria/dashboard-forrajeria.js"></script>
+</body>
+</html>

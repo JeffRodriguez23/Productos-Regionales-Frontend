@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Dietética y Legumbrería R & A: legumbres, semillas, harinas, frutos secos y productos saludables. Encontrá productos por categorías y líneas." />
+
+  <title>Dietética y Legumbrería | Productos Regionales R & A</title>
+
+  <link rel="stylesheet" href="css/legumbreria.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="logo">PRODUCTOS REGIONALES R & A</div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html#hero">Inicio</a>
+      <a href="forrajeria.html">Forrajería</a>
+      <a href="legumbreria.html" class="active" aria-current="page">Dietética y Legumbrería</a>
+      <a href="index.html#ubicacion">Contacto</a>
+      <a href="https://wa.me/5492214281519" target="_blank" rel="noopener" class="nav-whatsapp">WhatsApp</a>
+    </div>
+
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="navMenu" aria-expanded="false">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <!-- PROMO MODAL (Cuenta DNI) -->
+  <div class="promo-modal" id="promoModal" aria-hidden="true">
+    <div class="promo-backdrop" data-promo-close tabindex="-1"></div>
+
+    <div class="promo-dialog" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+      <button class="promo-close" type="button" aria-label="Cerrar promoción" data-promo-close>
+        ×
+      </button>
+
+      <h2 class="sr-only" id="promoTitle">Promoción Cuenta DNI</h2>
+
+      <div class="promo-media" aria-hidden="true">
+        <img src="assets/promos/cuenta_dni.png" alt="Promoción Cuenta DNI" loading="eager" decoding="async" />
+      </div>
+
+      <p class="promo-footnote">*Promos sujetas a condiciones y disponibilidad.</p>
+    </div>
+  </div>
+
+  <main class="store">
+
+    <!-- HERO -->
+    <header class="store-hero" aria-label="Portada de dietética y legumbrería">
+      <div class="store-hero-inner">
+
+        <!-- Columna izquierda -->
+        <div class="store-hero-copy">
+          <p class="store-kicker">Dietética y Legumbrería R & A</p>
+
+          <h1>Elegí saludable, elegí calidad</h1>
+
+          <p class="store-sub">
+            Legumbres, semillas, harinas, frutos secos y más.
+            Buscá por categoría, línea o nombre de producto.
+          </p>
+
+          <form class="store-search" id="searchForm" role="search" aria-label="Buscar productos">
+            <input id="q" name="q" type="search" placeholder="Buscar productos..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary" aria-label="Buscar">Buscar</button>
+          </form>
+
+          <div class="quick-chips" aria-label="Accesos rápidos">
+            <button class="chip" data-chip="legumbres" type="button">🥣 Legumbres</button>
+            <button class="chip" data-chip="semillas" type="button">🌰 Semillas</button>
+            <button class="chip" data-chip="harinas" type="button">🌾 Harinas</button>
+            <button class="chip" data-chip="frutos_secos" type="button">🥜 Frutos secos</button>
+          </div>
+        </div>
+
+        <!-- Columna derecha (LOGO) -->
+        <div class="store-hero-media" aria-hidden="true">
+          <div class="hero-brand">
+            <img src="assets/image/Legumbreria.png" alt="" class="hero-brand-logo" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <!-- MARQUEE ICONOS -->
+        <div class="hero-marquee" aria-label="Iconos / líneas disponibles">
+          <div class="marquee-mask">
+            <div class="marquee-track" id="marqueeTrack">
+              <!-- Se completa por JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- TRUST / CONFIANZA -->
+    <section class="trust" aria-label="Información de confianza">
+      <div class="trust-inner">
+        <article class="trust-card">
+          <span class="trust-ico" aria-hidden="true">🚚</span>
+          <div class="trust-txt">
+            <strong>Envíos</strong>
+            <span>Coordiná por WhatsApp</span>
+          </div>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-ico" aria-hidden="true">🏪</span>
+          <div class="trust-txt">
+            <strong>Retiro en local</strong>
+            <span>Rápido y sin costo</span>
+          </div>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-ico" aria-hidden="true">💬</span>
+          <div class="trust-txt">
+            <strong>Atención WhatsApp</strong>
+            <span>Te asesoramos</span>
+          </div>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-ico" aria-hidden="true">💳</span>
+          <div class="trust-txt">
+            <strong>Medios de pago</strong>
+            <span>Consultá opciones</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <section class="toolbar" aria-label="Filtros y orden">
+      <div class="toolbar-left">
+        <div class="toolbar-item">
+          <label for="sort">Ordenar</label>
+          <select id="sort">
+            <option value="relevance">Relevancia</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="newest">Novedades</option>
+          </select>
+        </div>
+
+        <div class="toolbar-item">
+          <label for="origin">Origen</label>
+          <select id="origin">
+            <option value="">Todos</option>
+          </select>
+        </div>
+
+        <div class="toolbar-item" hidden>
+          <label for="sort">Ordenar</label>
+          <select id="sort">
+            <option value="relevance">Relevancia</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="newest">Novedades</option>
+          </select>
+        </div>
+
+        <button class="btn btn-ghost" id="applyFilters" type="button">Aplicar</button>
+        <button class="btn btn-ghost" id="clearFilters" type="button">Limpiar</button>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="results-meta" id="resultsMeta">Cargando productos…</div>
+      </div>
+    </section>
+
+    <!-- LAYOUT (3 columnas) -->
+    <section class="layout" aria-label="Listado de productos">
+
+      <!-- LEFT -->
+      <aside class="sidebar" aria-label="Categorías">
+        <div class="panel">
+          <h2 class="panel-title">Categorías</h2>
+          <div class="radio-list" id="categories"></div>
+        </div>
+
+        <div class="panel promo" aria-label="Promociones destacadas">
+          <h3 class="panel-title">Promociones</h3>
+          <p class="muted">Beneficios vigentes en nuestros locales.</p>
+
+          <div class="promo-stack">
+            <figure class="promo-banner" aria-label="Cuenta DNI">
+              <img src="assets/promos/cuenta_dni.png" alt="Cuenta DNI" loading="lazy" decoding="async" />
+            </figure>
+
+            <figure class="promo-banner" aria-label="Efectivo">
+              <img src="assets/promos/descuento_efectivo.png" alt="Descuento en efectivo" loading="lazy"
+                decoding="async" />
+            </figure>
+          </div>
+
+          <p class="promo-footnote muted">*Promos sujetas a condiciones y disponibilidad.</p>
+        </div>
+      </aside>
+
+      <!-- CENTER -->
+      <section class="content" aria-label="Productos">
+        <div class="section-head">
+          <h2>Destacados</h2>
+          <p class="muted">Productos recomendados y más buscados.</p>
+        </div>
+
+        <div class="featured" id="featured">
+          <div class="skeleton-row">
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+          </div>
+        </div>
+
+        <div class="section-head section-head-tight">
+          <h2>Resultados</h2>
+          <p class="muted" id="activeFiltersHint">Usá los filtros para refinar.</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid" aria-live="polite">
+          <div class="skeleton-grid">
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+            <div class="sk sk-card"></div>
+          </div>
+        </div>
+
+        <div class="pager" aria-label="Paginación">
+          <button class="btn btn-ghost" id="prevPage" type="button">← Anterior</button>
+          <div class="pager-info" id="pagerInfo">Página 1</div>
+          <button class="btn btn-ghost" id="nextPage" type="button">Siguiente →</button>
+        </div>
+
+        <div class="empty" id="emptyState" hidden>
+          <h3>No encontramos resultados</h3>
+          <p class="muted">Probá cambiando filtros o buscando otro término.</p>
+          <button class="btn btn-primary" id="resetEmpty" type="button">Resetear búsqueda</button>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="sidebar right" aria-label="Líneas y acciones">
+        <div class="panel">
+          <h2 class="panel-title">Líneas</h2>
+          <div class="check-list" id="brands"></div>
+        </div>
+
+        <div class="panel order-placeholder" aria-label="Tomamos tu pedido (próximamente)">
+          <h3 class="panel-title">Tomamos tu pedido</h3>
+          <p class="muted">Próximamente vas a poder armar y enviar tu pedido desde acá.</p>
+          <div class="placeholder-box" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel help">
+          <h3 class="panel-title">¿Necesitás ayuda?</h3>
+          <p class="muted">Escribinos por WhatsApp y te asesoramos.</p>
+          <a class="btn btn-primary btn-block" href="https://wa.me/5492214281519" target="_blank" rel="noopener">
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <a href="https://wa.me/5492214281519" class="whatsapp-float" target="_blank" rel="noopener"
+    aria-label="WhatsApp">💬</a>
+
+  <script src="js/legumbreria.js"></script>
+</body>
+
+</html>

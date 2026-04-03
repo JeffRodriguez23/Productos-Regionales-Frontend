@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Makers | Forrajería R & A</title>
+  <link rel="stylesheet" href="/Css/Forrajeria/Maker/makers.css" />
+</head>
+<body>
+  <main class="makers-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Forrajería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/dashboard-forrajeria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Forrajería</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/products-list.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Productos</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/product-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Producto</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Maker/makers-list.html" class="nav-link active">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Makers</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/batch-dashboard.html" class="nav-link">
+            <span class="nav-icon">◪</span>
+            <span>Batch / Lotes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Gestión de makers</h3>
+            <p>
+              Administra fabricantes del módulo de forrajería. Crea, edita o elimina makers y visualiza sus productos asociados.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Fabricantes</p>
+            <h1>CRUD de Makers</h1>
+            <p class="topbar-subtitle">
+              Gestiona los makers registrados en el sistema y consulta cuántos productos están asociados a cada uno.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+            <button class="primary-button" id="goCreateMakerButton" type="button">
+              Crear Maker
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-layout">
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Resumen</p>
+              <h2>Estado del módulo</h2>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="summary-box">
+                <span>Total makers</span>
+                <strong id="makersCount">0</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Página actual</span>
+                <strong id="currentPageLabel">1</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Total páginas</span>
+                <strong id="totalPagesLabel">1</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Acciones</p>
+              <h2>Gestión rápida</h2>
+            </div>
+
+            <div class="quick-actions">
+              <button class="secondary-button" id="refreshTableButton" type="button">
+                Recargar listado
+              </button>
+
+              <button class="secondary-button" id="goCreateMakerButtonSecondary" type="button">
+                Nuevo maker
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="table-card glass-card">
+          <div class="table-head">
+            <div>
+              <p class="card-kicker">Listado</p>
+              <h2>Makers registrados</h2>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+          <div class="table-wrapper">
+            <table class="makers-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Productos asociados</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="makersTableBody">
+                <tr>
+                  <td colspan="4">
+                    <div class="empty-state">
+                      <h3>Sin makers aún</h3>
+                      <p>Cargando información del sistema...</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <button class="pagination-button" id="prevPageButton" type="button">
+              Anterior
+            </button>
+
+            <div class="pagination-info">
+              <span id="paginationText">Página 1 de 1</span>
+            </div>
+
+            <button class="pagination-button" id="nextPageButton" type="button">
+              Siguiente
+            </button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Forrajeria/Maker/makers-list.js"></script>
+</body>
+</html>

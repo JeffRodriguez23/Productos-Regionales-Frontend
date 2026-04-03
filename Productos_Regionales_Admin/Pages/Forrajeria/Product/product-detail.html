@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de Producto | Forrajería R & A</title>
+  <link rel="stylesheet" href="/Css/Forrajeria/Product/product-detail.css" />
+</head>
+<body>
+  <main class="detail-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Forrajería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/dashboard-forrajeria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Forrajería</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/products-list.html" class="nav-link active">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Productos</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/product-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Producto</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Maker/makers-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Makers</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/batch-dashboard.html" class="nav-link">
+            <span class="nav-icon">◪</span>
+            <span>Batch / Lotes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Detalle del producto</h3>
+            <p>
+              Revisa la información completa del producto antes de actualizarlo o eliminarlo del sistema.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Detalle Administrativo</p>
+            <h1>Ficha de Producto</h1>
+            <p class="topbar-subtitle">
+              Visualiza todos los atributos relevantes del producto y ejecuta acciones seguras desde un panel claro y jerárquico.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backListButton" type="button">
+              Volver al listado
+            </button>
+            <button class="secondary-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+          </div>
+        </header>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+        <section class="detail-layout">
+          <article class="product-hero glass-card">
+            <div class="hero-image-panel">
+              <div class="image-frame" id="imageFrame">
+                <img id="productImage" src="" alt="Imagen del producto" class="product-image" />
+                <div class="image-placeholder" id="imagePlaceholder">
+                  <span>Sin imagen disponible</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-info-panel">
+              <div class="hero-badges">
+                <span class="info-badge" id="productIdBadge">ID: --</span>
+                <span class="info-badge" id="productTypeBadge">Tipo: --</span>
+              </div>
+
+              <div class="hero-main-copy">
+                <h2 id="productName">Cargando producto...</h2>
+                <p id="productMaker" class="maker-line">Maker: --</p>
+                <p id="productDescription" class="description-text">
+                  Cargando descripción del producto...
+                </p>
+              </div>
+
+              <div class="price-highlight">
+                <span>Precio actual</span>
+                <strong id="productPrice">$ --</strong>
+                <small id="productListPrice">Precio de lista: --</small>
+              </div>
+
+              <div class="hero-actions">
+                <button class="primary-button" id="editProductButton" type="button">
+                  Editar producto
+                </button>
+                <button class="danger-outline-button" id="deleteProductButton" type="button">
+                  Eliminar producto
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <section class="detail-grid">
+            <article class="detail-card glass-card">
+              <div class="card-head">
+                <p class="card-kicker">Información principal</p>
+                <h3>Datos técnicos</h3>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Nombre</span>
+                  <strong class="info-value" id="fieldProductName">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Etapa</span>
+                  <strong class="info-value" id="fieldProductAgeStage">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Tipo</span>
+                  <strong class="info-value" id="fieldProductType">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Tamaño</span>
+                  <strong class="info-value" id="fieldProductSize">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Sabor</span>
+                  <strong class="info-value" id="fieldProductFlavor">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Proteína</span>
+                  <strong class="info-value" id="fieldProductProtein">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Peso</span>
+                  <strong class="info-value" id="fieldProductWeight">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Maker</span>
+                  <strong class="info-value" id="fieldProductMaker">--</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="detail-card glass-card">
+              <div class="card-head">
+                <p class="card-kicker">Valores</p>
+                <h3>Precios y estado visual</h3>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Precio</span>
+                  <strong class="info-value" id="fieldProductPrice">--</strong>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Precio de lista</span>
+                  <strong class="info-value" id="fieldProductListPrice">--</strong>
+                </div>
+
+                <div class="info-item info-item-full">
+                  <span class="info-label">Descripción</span>
+                  <p class="info-paragraph" id="fieldProductDescription">--</p>
+                </div>
+
+                <div class="info-item info-item-full">
+                  <span class="info-label">Imagen URL</span>
+                  <p class="info-paragraph break-all" id="fieldProductImageUrl">--</p>
+                </div>
+              </div>
+            </article>
+          </section>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Forrajeria/Product/product-detail.js"></script>
+</body>
+</html>

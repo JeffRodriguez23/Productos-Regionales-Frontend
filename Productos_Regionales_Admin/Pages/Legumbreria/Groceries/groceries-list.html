@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Groceries | Legumbrería R & A</title>
+  <link rel="stylesheet" href="/Css/Legumbreria/Groceries/groceries.css" />
+</head>
+<body>
+  <main class="groceries-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Legumbrería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/dashboard-legumbreria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Legumbrería</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/groceries-list.html" class="nav-link active">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Groceries</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/grocery-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Grocery</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Categories/categories-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Categorías</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Gestión de groceries</h3>
+            <p>
+              Filtra, visualiza y administra productos de legumbrería con control por categoría, origen, especificación y precio.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Gestión administrativa</p>
+            <h1>CRUD de Groceries</h1>
+            <p class="topbar-subtitle">
+              Administra los productos de legumbrería con filtros dinámicos, tabla de resultados y acciones seguras.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+            <button class="primary-button" id="goCreateGroceryButton" type="button">
+              Crear Grocery
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-layout">
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Panel de control</p>
+              <h2>Resumen del módulo</h2>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="summary-box">
+                <span>Total groceries</span>
+                <strong id="groceriesCount">0</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Categorías cargadas</span>
+                <strong id="categoriesCount">0</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Especificaciones activas</span>
+                <strong id="specificationsCount">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Paginación</p>
+              <h2>Estado de la búsqueda</h2>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="summary-box">
+                <span>Página actual</span>
+                <strong id="currentPageLabel">1</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Total páginas</span>
+                <strong id="totalPagesLabel">1</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Resultados por página</span>
+                <strong id="pageSizeLabel">10</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="filters-card glass-card">
+          <div class="filters-head">
+            <div>
+              <p class="card-kicker">Búsqueda avanzada</p>
+              <h2>Filtrar groceries</h2>
+            </div>
+
+            <div class="filters-actions">
+              <button class="secondary-button" id="clearFiltersButton" type="button">
+                Limpiar
+              </button>
+              <button class="primary-button" id="applyFiltersButton" type="button">
+                Filtrar
+              </button>
+            </div>
+          </div>
+
+          <form id="filtersForm" class="filters-grid" novalidate>
+            <div class="form-group">
+              <label for="categoryId">Categoría</label>
+              <select id="categoryId" name="categoryId" class="form-control">
+                <option value="">Todas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="origin">Origen</label>
+              <select id="origin" name="origin" class="form-control">
+                <option value="">Todos</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pageSize">Resultados por página</label>
+              <select id="pageSize" name="pageSize" class="form-control">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="minPrice">Precio mínimo</label>
+              <input
+                type="text"
+                id="minPrice"
+                name="minPrice"
+                class="form-control"
+                placeholder="0.000"
+              />
+              <small class="field-error" id="minPriceError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="maxPrice">Precio máximo</label>
+              <input
+                type="text"
+                id="maxPrice"
+                name="maxPrice"
+                class="form-control"
+                placeholder="999999.999"
+              />
+              <small class="field-error" id="maxPriceError"></small>
+            </div>
+          </form>
+
+          <div class="specifications-section">
+            <div class="specifications-head">
+              <h3>Especificaciones</h3>
+              <p>Selecciona una o varias especificaciones para afinar la búsqueda.</p>
+            </div>
+
+            <div class="specifications-grid" id="specificationsFilterContainer">
+              <p class="specifications-loading">Cargando especificaciones...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-card glass-card">
+          <div class="table-head">
+            <div>
+              <p class="card-kicker">Resultados</p>
+              <h2>Listado de groceries</h2>
+            </div>
+
+            <button class="secondary-button" id="refreshTableButton" type="button">
+              Recargar
+            </button>
+          </div>
+
+          <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+          <div class="table-wrapper">
+            <table class="groceries-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Imagen</th>
+                  <th>Nombre</th>
+                  <th>Origen</th>
+                  <th>Categoría</th>
+                  <th>Especificaciones</th>
+                  <th>Precio</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="groceriesTableBody">
+                <tr>
+                  <td colspan="8">
+                    <div class="empty-state">
+                      <h3>Cargando groceries...</h3>
+                      <p>Espera un momento mientras obtenemos los datos.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <button class="pagination-button" id="prevPageButton" type="button">
+              Anterior
+            </button>
+
+            <div class="pagination-info">
+              <span id="paginationText">Página 1 de 1</span>
+            </div>
+
+            <button class="pagination-button" id="nextPageButton" type="button">
+              Siguiente
+            </button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Legumbreria/Groceries/groceries-list.js"></script>
+</body>
+</html>

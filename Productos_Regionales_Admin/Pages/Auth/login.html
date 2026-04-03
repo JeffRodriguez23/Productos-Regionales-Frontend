@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>Login Admin | R % A</title>
+  <link rel="stylesheet" href="/Css/Auth/login.css" />
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <section class="login-wrapper">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-logo" aria-label="Logo R & A">
+            <span>R</span>
+            <span class="brand-divider">&</span>
+            <span>A</span>
+          </div>
+
+          <h1 class="login-title">Panel Administrativo</h1>
+          <p class="login-subtitle">
+            Accede con tus credenciales para administrar Productos Regionales
+          </p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon">@</span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="Ingresa tu correo"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">#</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                Ver
+              </button>
+            </div>
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <span>Recordarme</span>
+            </label>
+
+            <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div class="message-box" id="messageBox" aria-live="polite"></div>
+
+          <button type="submit" class="login-button" id="loginButton">
+            Iniciar sesión
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/Js/Auth/login.js"></script>
+</body>
+</html>

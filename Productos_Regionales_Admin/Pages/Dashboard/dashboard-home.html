@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | R % A</title>
+  <link rel="stylesheet" href="/Css/Dashboard/dashboard-home.css" />
+</head>
+
+<body>
+  <main class="dashboard-page">
+    <section class="dashboard-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <section class="dashboard-wrapper">
+      <header class="dashboard-header">
+        <div class="brand-block">
+          <div class="brand-logo" aria-label="Logo R & A">
+            <span>R</span>
+            <span class="brand-divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="brand-copy">
+            <p class="brand-kicker">Panel Administrativo</p>
+            <h1 class="dashboard-title">Selecciona un módulo de gestión</h1>
+            <p class="dashboard-subtitle">
+              Accede al dashboard administrativo del rubro que deseas gestionar
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="logout-button" id="logoutButton">
+            Cerrar sesión
+          </button>
+        </div>
+      </header>
+
+      <section class="modules-section" aria-label="Módulos administrativos">
+        <article class="module-card forrajeria-card" id="forrajeriaCard" tabindex="0" role="button"
+          aria-label="Ingresar al dashboard de Forrajería Ry A">
+          <div class="card-glow"></div>
+
+          <div class="card-top">
+            <span class="module-badge">Módulo 01</span>
+          </div>
+
+          <div class="card-content">
+            <div class="card-logo-hero">
+              <div class="card-logo-glow"></div>
+              <img src="/Assets/Logos/Forrajeria.png" alt="Logo Forrajería R&A">
+            </div>
+
+            <h2 class="module-title">Forrajería Ry A</h2>
+
+            <p class="module-description">
+              Administra makers, líneas, productos, filtros y operaciones del módulo de forrajería.
+            </p>
+          </div>
+
+          <div class="card-footer">
+            <span class="module-action">Ingresar al dashboard</span>
+            <span class="module-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="module-card legumbreria-card" id="legumbreriaCard" tabindex="0" role="button"
+          aria-label="Ingresar al dashboard de Legumbrería Ry A">
+          <div class="card-glow"></div>
+
+          <div class="card-top">
+            <span class="module-badge">Módulo 02</span>
+          </div>
+
+
+          <div class="card-content">
+            <div class="card-logo-hero">
+              <div class="card-logo-glow"></div>
+              <img src="/Assets/Logos/Legumbreria.png" alt="Logo Legumbrería R&A">
+            </div>
+
+            <h2 class="module-title">Legumbrería Ry A</h2>
+
+            <p class="module-description">
+              Administra categorías, groceries, filtros y operaciones del módulo de legumbrería.
+            </p>
+          </div>
+
+
+          <div class="card-footer">
+            <span class="module-action">Ingresar al dashboard</span>
+            <span class="module-arrow">→</span>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/Js/Dashboard/dashboard-home.js"></script>
+</body>
+
+</html>

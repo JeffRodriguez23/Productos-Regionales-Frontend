@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Categorías | Legumbrería R & A</title>
+  <link rel="stylesheet" href="/Css/Legumbreria/Categories/categories-list.css" />
+</head>
+<body>
+  <main class="categories-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Legumbrería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/dashboard-legumbreria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Legumbrería</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/groceries-list.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Groceries</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/grocery-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Grocery</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Categories/categories-list.html" class="nav-link active">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Categorías</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Gestión de categorías</h3>
+            <p>
+              Administra las categorías del módulo, revisa sus relaciones y controla el impacto sobre los groceries asociados.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Gestión administrativa</p>
+            <h1>CRUD de Categorías</h1>
+            <p class="topbar-subtitle">
+              Lista, crea, actualiza y elimina categorías con visibilidad clara sobre su uso en el módulo de legumbrería.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+            <button class="primary-button" id="goCreateCategoryButton" type="button">
+              Crear categoría
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-layout">
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Panel de control</p>
+              <h2>Resumen del módulo</h2>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="summary-box">
+                <span>Total categorías</span>
+                <strong id="categoriesCount">0</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Groceries asociados</span>
+                <strong id="relatedGroceriesCount">0</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Resultados por página</span>
+                <strong id="pageSizeLabel">10</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <p class="card-kicker">Paginación</p>
+              <h2>Estado de la búsqueda</h2>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="summary-box">
+                <span>Página actual</span>
+                <strong id="currentPageLabel">1</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Total páginas</span>
+                <strong id="totalPagesLabel">1</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Estado</span>
+                <strong>Activo</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="filters-card glass-card">
+          <div class="filters-head">
+            <div>
+              <p class="card-kicker">Navegación</p>
+              <h2>Listado administrativo</h2>
+            </div>
+
+            <div class="filters-actions">
+              <label class="page-size-inline">
+                <span>Resultados por página</span>
+                <select id="pageSize" class="form-control small-control">
+                  <option value="5">5</option>
+                  <option value="10" selected>10</option>
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                </select>
+              </label>
+
+              <button class="secondary-button" id="refreshTableButton" type="button">
+                Recargar
+              </button>
+            </div>
+          </div>
+
+          <p class="filters-helper">
+            Accede a la edición de una categoría para revisar sus groceries asociados antes de eliminarla o modificarla.
+          </p>
+        </section>
+
+        <section class="table-card glass-card">
+          <div class="table-head">
+            <div>
+              <p class="card-kicker">Resultados</p>
+              <h2>Listado de categorías</h2>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+          <div class="table-wrapper">
+            <table class="categories-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Categoría</th>
+                  <th>Groceries asociados</th>
+                  <th>Estado relacional</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="categoriesTableBody">
+                <tr>
+                  <td colspan="5">
+                    <div class="empty-state">
+                      <h3>Cargando categorías...</h3>
+                      <p>Espera un momento mientras obtenemos los datos.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <button class="pagination-button" id="prevPageButton" type="button">
+              Anterior
+            </button>
+
+            <div class="pagination-info">
+              <span id="paginationText">Página 1 de 1</span>
+            </div>
+
+            <button class="pagination-button" id="nextPageButton" type="button">
+              Siguiente
+            </button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Legumbreria/Categories/categories-list.js"></script>
+</body>
+</html>

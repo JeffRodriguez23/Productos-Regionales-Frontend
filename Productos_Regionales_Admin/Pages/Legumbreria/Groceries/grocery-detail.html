@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de Grocery | Legumbrería R & A</title>
+  <link rel="stylesheet" href="/Css/Legumbreria/Groceries/grocery-form.css" />
+</head>
+<body>
+  <main class="grocery-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Legumbrería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/dashboard-legumbreria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Legumbrería</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/groceries-list.html" class="nav-link active">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Groceries</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/grocery-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Grocery</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Categories/categories-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Categorías</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Detalle del grocery</h3>
+            <p>
+              Visualiza todos los atributos del producto y ejecuta acciones seguras desde una vista clara y jerárquica.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Detalle administrativo</p>
+            <h1>Ficha de Grocery</h1>
+            <p class="topbar-subtitle">
+              Revisa los datos del producto, sus especificaciones, la categoría asociada y utiliza acciones de edición o eliminación cuando sea necesario.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backListButton" type="button">
+              Volver al listado
+            </button>
+            <button class="secondary-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+          </div>
+        </header>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+        <section class="detail-hero glass-card">
+          <div class="detail-image-panel">
+            <div class="detail-image-box">
+              <img id="groceryImage" alt="Imagen del grocery" />
+              <div class="detail-image-placeholder" id="groceryImagePlaceholder">
+                <span>Imagen del grocery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-main-panel">
+            <div class="detail-badges">
+              <span class="detail-badge" id="groceryIdBadge">ID: --</span>
+              <span class="detail-badge" id="groceryCategoryBadge">Categoría: --</span>
+            </div>
+
+            <h2 class="detail-title" id="groceryTitle">Cargando grocery...</h2>
+
+            <p class="detail-subinfo">
+              <strong>Origen:</strong>
+              <span id="groceryOriginText">--</span>
+            </p>
+
+            <p class="detail-description" id="groceryDescriptionText">
+              Cargando descripción...
+            </p>
+
+            <div class="price-highlight-card">
+              <p>Precio actual</p>
+              <strong id="groceryPriceText">$ 0.000</strong>
+              <small id="groceryListPriceText">Precio de lista: $ 0.000</small>
+            </div>
+
+            <div class="detail-actions">
+              <button class="primary-button" id="editGroceryButton" type="button">
+                Editar grocery
+              </button>
+
+              <button class="danger-button" id="deleteGroceryButton" type="button">
+                Eliminar grocery
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-grid">
+          <article class="support-card glass-card">
+            <div class="support-head">
+              <p class="card-kicker">Información principal</p>
+              <h3>Datos técnicos</h3>
+            </div>
+
+            <div class="detail-info-grid">
+              <div class="detail-info-box">
+                <span>Nombre</span>
+                <strong id="infoName">--</strong>
+              </div>
+
+              <div class="detail-info-box">
+                <span>Origen</span>
+                <strong id="infoOrigin">--</strong>
+              </div>
+
+              <div class="detail-info-box">
+                <span>Categoría</span>
+                <strong id="infoCategory">--</strong>
+              </div>
+
+              <div class="detail-info-box">
+                <span>Precio</span>
+                <strong id="infoPrice">--</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="support-card glass-card">
+            <div class="support-head">
+              <p class="card-kicker">Especificaciones</p>
+              <h3>Características del producto</h3>
+            </div>
+
+            <div class="detail-tags" id="specificationsTags">
+              <span class="detail-tag">Cargando...</span>
+            </div>
+
+            <div class="detail-url-block">
+              <span>Image URL</span>
+              <p id="imageUrlText">--</p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Legumbreria/Groceries/grocery-detail.js"></script>
+</body>
+</html>

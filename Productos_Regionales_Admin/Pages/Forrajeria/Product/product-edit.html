@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar Producto | Forrajería R & A</title>
+  <link rel="stylesheet" href="/Css/Forrajeria/Product/product-form.css" />
+</head>
+<body>
+  <main class="product-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Forrajería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/dashboard-forrajeria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Forrajería</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/products-list.html" class="nav-link active">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Productos</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Product/product-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Producto</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/Maker/makers-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Makers</span>
+          </a>
+
+          <a href="/Pages/Forrajeria/batch-dashboard.html" class="nav-link">
+            <span class="nav-icon">◪</span>
+            <span>Batch / Lotes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Edición de producto</h3>
+            <p>
+              Modifica los datos del producto con validaciones consistentes y guarda los cambios mediante actualización parcial.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Edición administrativa</p>
+            <h1>Editar Producto</h1>
+            <p class="topbar-subtitle">
+              Revisa los datos cargados, corrige la información necesaria y guarda los cambios respetando las reglas del backend.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backDetailButton" type="button">
+              Volver al detalle
+            </button>
+            <button class="secondary-button" id="backListButton" type="button">
+              Volver al listado
+            </button>
+          </div>
+        </header>
+
+        <section class="form-layout">
+          <form id="productEditForm" class="product-form glass-card" novalidate>
+            <div class="form-head">
+              <div>
+                <p class="card-kicker">Actualización</p>
+                <h2>Editar datos del producto</h2>
+              </div>
+
+              <div class="form-head-actions">
+                <button class="secondary-button" type="button" id="restoreFormButton">
+                  Restablecer valores
+                </button>
+                <button class="primary-button" type="submit" id="submitFormButton">
+                  Guardar cambios
+                </button>
+              </div>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Identidad del producto</h3>
+                <p>Datos principales y enums del producto cargado.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="productName">Nombre del producto</label>
+                  <input type="text" id="productName" name="productName" class="form-control" />
+                  <small class="field-error" id="productNameError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productAgeStage">Edad / Etapa</label>
+                  <select id="productAgeStage" name="productAgeStage" class="form-control">
+                    <option value="">Selecciona una etapa</option>
+                  </select>
+                  <small class="field-error" id="productAgeStageError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productType">Tipo de producto</label>
+                  <select id="productType" name="productType" class="form-control">
+                    <option value="">Selecciona un tipo</option>
+                  </select>
+                  <small class="field-error" id="productTypeError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productSize">Tamaño</label>
+                  <select id="productSize" name="productSize" class="form-control">
+                    <option value="">Selecciona un tamaño</option>
+                  </select>
+                  <small class="field-error" id="productSizeError"></small>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Especificaciones técnicas</h3>
+                <p>Campos descriptivos y validaciones de formato.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="productFlavor">Sabor</label>
+                  <input type="text" id="productFlavor" name="productFlavor" class="form-control" />
+                  <small class="field-error" id="productFlavorError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productProtein">Proteína</label>
+                  <input type="text" id="productProtein" name="productProtein" class="form-control" />
+                  <small class="field-help">Formato válido: 21% o 21 %</small>
+                  <small class="field-error" id="productProteinError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productWeight">Peso</label>
+                  <input type="text" id="productWeight" name="productWeight" class="form-control" />
+                  <small class="field-help">Formato válido: 20 Kg., 21.5 Kg., 1/2 Kg., 200 grs.</small>
+                  <small class="field-error" id="productWeightError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="productPrice">Precio</label>
+                  <input
+                    type="number"
+                    id="productPrice"
+                    name="productPrice"
+                    class="form-control"
+                    min="0.01"
+                    step="0.01"
+                  />
+                  <small class="field-help">Hasta 2 decimales.</small>
+                  <small class="field-error" id="productPriceError"></small>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Relaciones y contenido visual</h3>
+                <p>Fabricante, imagen y descripción del producto.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="idMaker">Maker</label>
+                  <select id="idMaker" name="idMaker" class="form-control">
+                    <option value="">Selecciona un maker</option>
+                  </select>
+                  <small class="field-error" id="idMakerError"></small>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label>Imagen del producto</label>
+
+                  <div class="image-upload-box">
+                    <div class="image-upload-left">
+                      <div class="image-preview-frame">
+                        <img id="imagePreview" class="image-preview" src="" alt="Vista previa de imagen" />
+                        <div class="image-preview-placeholder" id="imagePreviewPlaceholder">
+                          <span>Vista previa</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="image-upload-right">
+                      <div class="upload-actions">
+                        <label for="imageFile" class="upload-button">
+                          Seleccionar imagen
+                        </label>
+                        <input
+                          type="file"
+                          id="imageFile"
+                          name="imageFile"
+                          accept="image/*"
+                          hidden
+                        />
+                      </div>
+
+                      <div class="upload-meta">
+                        <p class="upload-file-name" id="imageFileName">
+                          Ningún archivo seleccionado
+                        </p>
+                        <small class="field-help">
+                          Puedes seleccionar otra imagen para previsualizarla y luego ajustar manualmente el imageKey.
+                        </small>
+                      </div>
+
+                      <div class="image-key-box">
+                        <label for="imageKey">Image Key</label>
+                        <input
+                          type="text"
+                          id="imageKey"
+                          name="imageKey"
+                          class="form-control"
+                          placeholder="Ruta lógica de imagen"
+                        />
+                        <small class="field-help">
+                          Puedes dejar la ruta actual o corregirla manualmente.
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <small class="field-error" id="imageKeyError"></small>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="productDescription">Descripción</label>
+                  <textarea
+                    id="productDescription"
+                    name="productDescription"
+                    class="form-control form-textarea"
+                    maxlength="500"
+                  ></textarea>
+                  <div class="textarea-meta">
+                    <small class="field-help">Máximo 500 caracteres.</small>
+                    <small class="char-counter" id="descriptionCounter">0 / 500</small>
+                  </div>
+                  <small class="field-error" id="productDescriptionError"></small>
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <aside class="support-column">
+            <article class="support-card glass-card">
+              <div class="support-head">
+                <p class="card-kicker">Producto cargado</p>
+                <h3>Resumen actual</h3>
+              </div>
+
+              <ul class="rules-list" id="currentProductSummary">
+                <li>ID: --</li>
+                <li>Nombre: --</li>
+                <li>Maker: --</li>
+                <li>Precio: --</li>
+              </ul>
+            </article>
+
+            <article class="support-card glass-card">
+              <div class="support-head">
+                <p class="card-kicker">Edición segura</p>
+                <h3>Recomendaciones</h3>
+              </div>
+
+              <ul class="tips-list">
+                <li>Verifica proteína y peso antes de guardar</li>
+                <li>Confirma que el maker corresponda al producto</li>
+                <li>Revisa el imageKey si cambiaste la imagen</li>
+                <li>Restablece valores si quieres volver al estado original</li>
+              </ul>
+            </article>
+          </aside>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Forrajeria/Product/product-edit.js"></script>
+</body>
+</html>

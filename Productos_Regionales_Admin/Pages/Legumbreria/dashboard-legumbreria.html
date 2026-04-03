@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legumbrería Admin | R & A</title>
+  <link rel="stylesheet" href="/Css/Legumbreria/dashboard-legumbreria.css" />
+</head>
+<body>
+  <main class="module-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Legumbrería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/dashboard-legumbreria.html" class="nav-link active">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Legumbrería</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/groceries-list.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Groceries</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/grocery-create.html" class="nav-link">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Grocery</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Categories/categories-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Categorías</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Módulo activo</h3>
+            <p>
+              Gestión de groceries, categorías y futuras ampliaciones del rubro de legumbrería.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="module-header glass-card">
+          <div class="header-copy">
+            <p class="header-kicker">Módulo administrativo</p>
+            <h1>Legumbrería R & A</h1>
+            <p class="header-description">
+              Administra groceries, categorías y la estructura del rubro desde un panel claro, ordenado y visualmente jerárquico.
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <button class="ghost-button" id="backDashboardButton" type="button">
+              Volver al Dashboard
+            </button>
+            <button class="danger-button" id="logoutButton" type="button">
+              Cerrar sesión
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <article class="hero-card glass-card">
+            <div class="hero-logo-zone">
+              <img
+                src="/Assets/Logos/Legumbreria.png"
+                alt="Logo Legumbrería R & A"
+                class="hero-logo"
+              />
+            </div>
+
+            <div class="hero-content">
+              <span class="hero-badge">Panel de Control</span>
+              <h2>Centro de operaciones de Legumbrería</h2>
+              <p>
+                Desde aquí podrás registrar groceries, filtrar por categoría, origen y especificaciones, abrir detalle, editar, eliminar y administrar categorías del módulo.
+              </p>
+            </div>
+          </article>
+
+          <article class="summary-card glass-card">
+            <div class="summary-head">
+              <h3>Resumen del módulo</h3>
+              <p>Estructura lista para CRUD y filtros.</p>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-box">
+                <span>Groceries</span>
+                <strong id="groceriesMetric">--</strong>
+                <small>Listado administrativo</small>
+              </div>
+
+              <div class="summary-box">
+                <span>Categorías</span>
+                <strong id="categoriesMetric">--</strong>
+                <small>Categorías registradas</small>
+              </div>
+
+              <div class="summary-box">
+                <span>Meta Specs</span>
+                <strong id="specificationsMetric">--</strong>
+                <small>Especificaciones activas</small>
+              </div>
+
+              <div class="summary-box">
+                <span>Estado</span>
+                <strong>Activo</strong>
+                <small>Panel operativo</small>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="actions-grid">
+          <article class="action-card glass-card" id="manageGroceriesCard" tabindex="0" role="button">
+            <div class="action-icon purple">▤</div>
+            <span class="action-tag">Groceries</span>
+            <h3>Gestionar Groceries</h3>
+            <p>
+              Filtra por categoría, origen, especificaciones y rango de precios. Accede al detalle para actualizar o eliminar.
+            </p>
+            <div class="action-footer">
+              <span>Abrir listado</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="action-card glass-card" id="createGroceryCard" tabindex="0" role="button">
+            <div class="action-icon pink">＋</div>
+            <span class="action-tag">Alta</span>
+            <h3>Registrar Grocery</h3>
+            <p>
+              Formulario completo con validaciones espejo del backend, selección de categoría y especificaciones dinámicas.
+            </p>
+            <div class="action-footer">
+              <span>Crear nuevo</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="action-card glass-card" id="manageCategoriesCard" tabindex="0" role="button">
+            <div class="action-icon blue">◫</div>
+            <span class="action-tag">Categorías</span>
+            <h3>CRUD Categorías</h3>
+            <p>
+              Lista, registra, actualiza y elimina categorías asociadas a groceries del módulo de legumbrería.
+            </p>
+            <div class="action-footer">
+              <span>Gestionar categorías</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="action-card glass-card muted-card">
+            <div class="action-icon teal">◇</div>
+            <span class="action-tag">Próximamente</span>
+            <h3>Extensiones futuras</h3>
+            <p>
+              Espacio reservado para reportes, stock, lotes, métricas comerciales o futuras herramientas operativas del rubro.
+            </p>
+            <div class="action-footer">
+              <span>Ver módulo</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="info-card glass-card">
+            <h3>Flujo recomendado de trabajo</h3>
+            <p>Ruta ideal para el administrador.</p>
+
+            <ol class="flow-list">
+              <li>Ingresar al listado de groceries</li>
+              <li>Aplicar filtros administrativos</li>
+              <li>Abrir detalle del grocery</li>
+              <li>Editar con PATCH o eliminar con confirmación</li>
+              <li>Registrar nuevos groceries desde el formulario separado</li>
+              <li>Administrar categorías desde su módulo específico</li>
+            </ol>
+          </article>
+
+          <article class="info-card glass-card">
+            <h3>Validaciones principales</h3>
+            <p>Reglas críticas del formulario.</p>
+
+            <ul class="rules-list">
+              <li>Nombre obligatorio y máximo 30 caracteres</li>
+              <li>Origen obligatorio y máximo 20 caracteres</li>
+              <li>Precio mayor a 0 con hasta 3 decimales</li>
+              <li>Descripción máxima 500 caracteres</li>
+              <li>ImageKey obligatoria</li>
+              <li>Al menos una especificación obligatoria</li>
+              <li>Categoría obligatoria y positiva</li>
+            </ul>
+          </article>
+
+          <article class="quick-access-card glass-card">
+            <h3>Accesos rápidos</h3>
+            <p>Navegación directa del módulo.</p>
+
+            <div class="quick-buttons">
+              <button class="quick-button primary" id="quickGroceriesButton" type="button">
+                Ver Groceries
+              </button>
+              <button class="quick-button" id="quickCreateButton" type="button">
+                Crear Grocery
+              </button>
+              <button class="quick-button" id="quickCategoriesButton" type="button">
+                Ver Categorías
+              </button>
+            </div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Legumbreria/dashboard-legumbreria.js"></script>
+</body>
+</html>

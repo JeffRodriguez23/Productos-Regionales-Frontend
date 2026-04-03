@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Grocery | Legumbrería R & A</title>
+  <link rel="stylesheet" href="/Css/Legumbreria/Groceries/grocery-form.css" />
+</head>
+
+<body>
+  <main class="grocery-page">
+    <section class="page-background">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+    </section>
+
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <span>R</span>
+            <span class="divider">&</span>
+            <span>A</span>
+          </div>
+
+          <div class="sidebar-brand-copy">
+            <h2>Legumbrería</h2>
+            <p>Panel administrativo</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/Pages/Dashboard/dashboard-home.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard General</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/dashboard-legumbreria.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Inicio Legumbrería</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/groceries-list.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Gestionar Groceries</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Groceries/grocery-create.html" class="nav-link active">
+            <span class="nav-icon">＋</span>
+            <span>Registrar Grocery</span>
+          </a>
+
+          <a href="/Pages/Legumbreria/Categories/categories-list.html" class="nav-link">
+            <span class="nav-icon">◫</span>
+            <span>CRUD Categorías</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-info-card">
+            <h3>Alta de grocery</h3>
+            <p>
+              Registra un nuevo producto de legumbrería con su categoría, especificaciones, precio e imagen.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <header class="topbar glass-card">
+          <div class="topbar-left">
+            <p class="topbar-kicker">Alta administrativa</p>
+            <h1>Registrar Grocery</h1>
+            <p class="topbar-subtitle">
+              Completa la información del producto respetando las reglas del backend para mantener consistencia e
+              integridad de datos.
+            </p>
+          </div>
+
+          <div class="topbar-right">
+            <button class="ghost-button" id="backListButton" type="button">
+              Volver al listado
+            </button>
+            <button class="secondary-button" id="backModuleButton" type="button">
+              Volver al módulo
+            </button>
+          </div>
+        </header>
+
+        <section class="form-layout">
+          <form id="groceryCreateForm" class="grocery-form glass-card" novalidate>
+            <div class="form-head">
+              <div>
+                <p class="card-kicker">Formulario</p>
+                <h2>Datos del grocery</h2>
+              </div>
+
+              <div class="form-head-actions">
+                <button class="secondary-button" type="button" id="resetFormButton">
+                  Limpiar formulario
+                </button>
+                <button class="primary-button" type="submit" id="submitFormButton">
+                  Confirmar registro
+                </button>
+              </div>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox" aria-live="polite"></div>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Información principal</h3>
+                <p>Completa identidad, origen, descripción y precio del producto.</p>
+              </div>
+
+              <div class="form-grid two-columns">
+                <div class="form-group">
+                  <label for="groceryName">Nombre del grocery</label>
+                  <input type="text" id="groceryName" name="groceryName" class="form-control"
+                    placeholder="Ej: Lenteja Premium" />
+                  <small class="field-help">Máximo 30 caracteres.</small>
+                  <small class="field-error" id="groceryNameError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="groceryOrigin">Origen</label>
+                  <select id="groceryOrigin" name="groceryOrigin" class="form-control">
+                    <option value="">Selecciona un origen</option>
+                  </select>
+                  <small class="field-help">Selecciona un origen válido.</small>
+                  <small class="field-error" id="groceryOriginError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="groceryPrice">Precio</label>
+                  <input type="text" id="groceryPrice" name="groceryPrice" class="form-control"
+                    placeholder="Ej: 1500.500" />
+                  <small class="field-help">Mayor a 0 y hasta 3 decimales.</small>
+                  <small class="field-error" id="groceryPriceError"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="categoryId">Categoría</label>
+                  <select id="categoryId" name="categoryId" class="form-control">
+                    <option value="">Selecciona una categoría</option>
+                  </select>
+                  <small class="field-help">Debe ser una categoría válida de la base de datos.</small>
+                  <small class="field-error" id="categoryIdError"></small>
+                </div>
+              </div>
+
+              <div class="form-grid single-column">
+                <div class="form-group">
+                  <label for="groceryDescription">Descripción</label>
+                  <textarea id="groceryDescription" name="groceryDescription" class="form-control textarea-control"
+                    placeholder="Describe el producto, su calidad, características o datos relevantes."></textarea>
+                  <div class="field-row">
+                    <small class="field-help">Máximo 500 caracteres.</small>
+                    <small class="field-counter" id="descriptionCounter">0 / 500</small>
+                  </div>
+                  <small class="field-error" id="groceryDescriptionError"></small>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Especificaciones</h3>
+                <p>Selecciona una o varias especificaciones para definir el producto.</p>
+              </div>
+
+              <div class="specifications-grid" id="specificationsContainer">
+                <p class="specifications-loading">Cargando especificaciones...</p>
+              </div>
+              <small class="field-error" id="specificationError"></small>
+            </section>
+
+            <section class="form-section">
+              <div class="section-head">
+                <h3>Imagen y ruta</h3>
+                <p>Selecciona una imagen para previsualizarla y ajusta manualmente la ruta final si es necesario.</p>
+              </div>
+
+              <div class="image-uploader-card">
+                <div class="image-preview-box">
+                  <img id="imagePreview" alt="Vista previa de grocery" />
+                  <div class="image-preview-placeholder" id="imagePreviewPlaceholder">
+                    <span>Vista previa</span>
+                  </div>
+                </div>
+
+                <div class="image-upload-content">
+                  <label class="upload-button" for="imageFile">
+                    Seleccionar imagen
+                  </label>
+                  <input type="file" id="imageFile" accept="image/*" hidden />
+                  <strong class="selected-file-name" id="imageFileName">
+                    Ningún archivo seleccionado
+                  </strong>
+
+                  <p class="upload-help">
+                    Puedes seleccionar otra imagen para previsualizarla y luego ajustar manualmente el imageKey.
+                  </p>
+
+                  <div class="form-group">
+                    <label for="imageKey">Image Key</label>
+                    <input type="text" id="imageKey" name="imageKey" class="form-control"
+                      placeholder="Ej: legumbreria/groceries/lentejas/lenteja_premium.png" />
+                    <small class="field-help">Debes dejar la ruta correcta antes de guardar.</small>
+                    <small class="field-error" id="imageKeyError"></small>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <aside class="support-column">
+            <article class="support-card glass-card">
+              <div class="support-head">
+                <p class="card-kicker">Guía rápida</p>
+                <h3>Reglas importantes</h3>
+              </div>
+
+              <ul class="rules-list">
+                <li>Nombre obligatorio y máximo 30 caracteres</li>
+                <li>Origen obligatorio y máximo 20 caracteres</li>
+                <li>Al menos una especificación obligatoria</li>
+                <li>Precio mayor a 0 y hasta 3 decimales</li>
+                <li>Categoría obligatoria</li>
+                <li>ImageKey obligatoria</li>
+              </ul>
+            </article>
+
+            <article class="support-card glass-card">
+              <div class="support-head">
+                <p class="card-kicker">Buenas prácticas</p>
+                <h3>Recomendaciones</h3>
+              </div>
+
+              <ul class="tips-list">
+                <li>Usa nombres claros y consistentes</li>
+                <li>Selecciona correctamente categoría y especificaciones</li>
+                <li>Verifica el precio antes de guardar</li>
+                <li>Corrige manualmente la ruta final de la imagen si hace falta</li>
+              </ul>
+            </article>
+          </aside>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/Js/Legumbreria/Groceries/grocery-create.js"></script>
+</body>
+
+</html>
